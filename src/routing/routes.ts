@@ -1,6 +1,6 @@
 export const sectionIds = {
   home: 'home',
-  work: 'docs',
+  work: 'work',
   about: 'about',
   toolkit: 'toolkit',
   writing: 'writing',
@@ -10,3 +10,5 @@ export const sectionIds = {
 export function sectionHref(route: keyof typeof sectionIds) {
   return `#${sectionIds[route]}`
 }
+
+export const resumeHref = '#/resume'

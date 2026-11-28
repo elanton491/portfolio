@@ -1,13 +1,14 @@
-import { sectionHref } from '../routing/routes'
+import { resumeHref, sectionHref } from '../routing/routes'
 import '../styles/Navbar.scss'
 
 const links = [
   { label: 'Work', href: sectionHref('work') },
   { label: 'About', href: sectionHref('about') },
   { label: 'Writing', href: sectionHref('writing') },
+  { label: 'Resumé', href: resumeHref },
 ]
 
-function Navbar() {
+function Navbar({ showResume }: { showResume: boolean }) {
   return (
     <nav className="navbar" aria-label="Main navigation">
       <a className="navbar__brand" href={sectionHref('home')} aria-label="Eric Lanton, home">
@@ -16,7 +17,9 @@ function Navbar() {
       <ul>
         {links.map(({ label, href }) => (
           <li key={href}>
-            <a href={href}>{label}</a>
+            <a href={href} aria-current={showResume && href === resumeHref ? 'page' : undefined}>
+              {label}
+            </a>
           </li>
         ))}
       </ul>

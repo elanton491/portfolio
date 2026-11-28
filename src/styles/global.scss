@@ -43,6 +43,10 @@
 
 body {
   margin: 0;
+  background-image:
+    radial-gradient(ellipse 42rem 27rem at 92% 4rem, rgb(41 177 126 / 18%), transparent 72%),
+    radial-gradient(ellipse 34rem 42rem at 0% 48%, rgb(30 151 116 / 13%), transparent 72%),
+    radial-gradient(ellipse 40rem 32rem at 100% 91%, rgb(49 167 108 / 11%), transparent 72%);
 }
 
 h1,
