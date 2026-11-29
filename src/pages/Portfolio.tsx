@@ -1,3 +1,4 @@
+import ProjectSkills from '../components/ProjectSkills'
 import SiteHealthTicker from '../components/SiteHealthTicker'
 import { sectionHref, sectionIds } from '../routing/routes'
 import '../styles/Portfolio.scss'
@@ -79,6 +80,7 @@ function Portfolio() {
               </article>
             ))}
           </div>
+          <ProjectSkills />
         </section>
 
         <section className="portfolio-section" id={sectionIds.documentation}>
