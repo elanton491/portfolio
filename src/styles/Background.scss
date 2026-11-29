@@ -1,0 +1,116 @@
+.space-background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 0 100%, #10263c, transparent 52%),
+    radial-gradient(ellipse at 100% 0, #181c39, transparent 46%),
+    #070f1c;
+}
+
+.space-background__grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgb(100 171 226 / 13%) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(100 171 226 / 13%) 1px, transparent 1px);
+  background-size: 96px 96px;
+  mask-image: linear-gradient(90deg, #000, transparent 36%, transparent 65%, #000);
+}
+
+.space-background__orbit {
+  position: absolute;
+  box-sizing: border-box;
+  border: 1px solid rgb(115 198 244 / 34%);
+  border-radius: 50%;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -24px;
+    border: 1px dashed rgb(122 159 235 / 25%);
+    border-radius: inherit;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #84dbe6;
+    box-shadow: 0 0 12px #57cfe9;
+  }
+}
+
+.space-background__orbit--left {
+  width: clamp(420px, 62vw, 1020px);
+  height: clamp(205px, 31vw, 520px);
+  left: -25vw;
+  bottom: 2vh;
+  transform: rotate(-29deg);
+
+  &::after {
+    top: -3px;
+    left: 50%;
+  }
+}
+
+.space-background__orbit--right {
+  width: clamp(390px, 49vw, 820px);
+  height: clamp(160px, 23vw, 380px);
+  right: -18vw;
+  top: 1vh;
+  transform: rotate(32deg);
+
+  &::after {
+    top: calc(50% - 3px);
+    left: -3px;
+    background: #b7a6ff;
+    box-shadow: 0 0 12px #9477ef;
+  }
+}
+
+.space-background__planet,
+.space-background__moon {
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+.space-background__planet--left {
+  width: clamp(250px, 37vw, 560px);
+  left: calc(-1 * clamp(185px, 25vw, 415px));
+  bottom: -7vh;
+  background: radial-gradient(ellipse at 83% 15%, #3c7898, #183047 36%, #0a1629 69%);
+  box-shadow: inset -2px 2px 5px rgb(136 218 243 / 44%), 0 0 40px rgb(57 140 188 / 14%);
+}
+
+.space-background__planet--right {
+  width: clamp(200px, 29vw, 440px);
+  right: calc(-1 * clamp(145px, 20vw, 325px));
+  top: -8vh;
+  background: radial-gradient(ellipse at 13% 20%, #5c4e89, #29263f 39%, #101526 73%);
+  box-shadow: inset 2px 0 6px rgb(177 151 244 / 45%), 0 0 42px rgb(141 108 222 / 14%);
+}
+
+.space-background__moon {
+  width: clamp(18px, 3.3vw, 49px);
+  left: 9vw;
+  bottom: 19vh;
+  background: radial-gradient(circle at 24% 18%, #5894b4, #14283e 50%, #091324 79%);
+}
+
+@media (max-width: 600px) {
+  .space-background__planet,
+  .space-background__moon,
+  .space-background__orbit {
+    opacity: 0.55;
+  }
+
+  .space-background__moon {
+    left: 5vw;
+  }
+}

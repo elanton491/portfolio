@@ -2,6 +2,7 @@ import { useLayoutEffect, useSyncExternalStore } from 'react'
 import Portfolio from '../pages/Portfolio'
 import Resume from '../pages/Resume'
 import { resumeHref } from '../routing/routes'
+import Background from './Background'
 import Header from './Header'
 import Navbar from './Navbar'
 import PortfolioChat from './PortfolioChat'
@@ -30,6 +31,7 @@ function App() {
 
   return (
     <>
+      <Background />
       <Navbar showResume={showResume} />
       {showResume ? <Resume /> : <><Header /><Portfolio /></>}
       <PortfolioChat />
