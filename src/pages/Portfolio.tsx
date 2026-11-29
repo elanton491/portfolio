@@ -1,7 +1,7 @@
 import { sectionHref, sectionIds } from '../routing/routes'
 import '../styles/Portfolio.scss'
 
-const experience = ['Advisor Data Ops', 'Senior Data Analyst']
+const experience = ['Senior Data Ops', 'Senior Data Analyst']
 
 const projects = [
   { name: 'Generative AI', description: 'Retrieval, prompting, and evaluation.', tools: 'LLMs · RAG · Embeddings' },

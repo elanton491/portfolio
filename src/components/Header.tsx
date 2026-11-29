@@ -9,7 +9,7 @@ function Header() {
       <div className="header-intro">
         <h1 className="header-name">Eric <span>Lanton</span></h1>
         <p>
-          <code>Advisor Data Ops</code>
+          <code>Senior Data Ops</code>
         </p>
       </div>
       <div className="portrait">
