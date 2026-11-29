@@ -4,7 +4,7 @@ import '../styles/Navbar.scss'
 const links = [
   { label: 'Work', href: sectionHref('work') },
   { label: 'About', href: sectionHref('about') },
-  { label: 'Writing', href: sectionHref('writing') },
+  { label: 'Documentation', href: sectionHref('documentation') },
   { label: 'Resumé', href: resumeHref },
 ]
 

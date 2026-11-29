@@ -2,8 +2,8 @@ export const sectionIds = {
   home: 'home',
   work: 'work',
   about: 'about',
-  toolkit: 'toolkit',
-  writing: 'writing',
+  projects: 'projects',
+  documentation: 'documentation',
   contact: 'social',
 } as const
 

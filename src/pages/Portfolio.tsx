@@ -1,13 +1,9 @@
 import { sectionHref, sectionIds } from '../routing/routes'
 import '../styles/Portfolio.scss'
 
-const experience = [
-  ['Senior AI Engineer', 'Applied AI and product engineering'],
-  ['Machine Learning Engineer', 'Model development and evaluation'],
-  ['Research Engineer', 'Experimentation and prototyping'],
-]
+const experience = ['Advisor Data Ops', 'Senior Data Analyst']
 
-const toolkit = [
+const projects = [
   { name: 'Generative AI', description: 'Retrieval, prompting, and evaluation.', tools: 'LLMs · RAG · Embeddings' },
   { name: 'Machine learning', description: 'Experiments, training, and model serving.', tools: 'Python · PyTorch · scikit-learn' },
   { name: 'Production systems', description: 'APIs, deployment, and observability.', tools: 'FastAPI · Docker · PostgreSQL' },
@@ -78,33 +74,32 @@ function Portfolio() {
             <p>I enjoy taking an idea from a first prototype to something people can use and maintain.</p>
           </div>
           <div className="portfolio-card">
-            <h3 className="section-label">Example experience</h3>
-            <ul className="experience-list">
-              {experience.map(([role, focus]) => (
-                <li key={role}><strong>{role}</strong><p>{focus}</p></li>
+            <ul className="experience-list" aria-label="Professional experience">
+              {experience.map((role) => (
+                <li key={role}><strong>{role}</strong></li>
               ))}
             </ul>
           </div>
         </section>
 
-        <section className="portfolio-section" id={sectionIds.toolkit}>
-          <p className="section-label">Toolkit</p>
+        <section className="portfolio-section" id={sectionIds.projects}>
+          <p className="section-label">Projects</p>
           <h2>The right tools. Thoughtfully applied.</h2>
-          <div className="toolkit-grid">
-            {toolkit.map(({ name, description, tools }) => (
+          <div className="projects-grid">
+            {projects.map(({ name, description, tools }) => (
               <article className="portfolio-card" key={name}>
                 <h3>{name}</h3>
                 <p>{description}</p>
-                <p className="toolkit-tools">{tools}</p>
+                <p className="project-tools">{tools}</p>
               </article>
             ))}
           </div>
         </section>
 
-        <section className="portfolio-section" id={sectionIds.writing}>
+        <section className="portfolio-section" id={sectionIds.documentation}>
           <p className="section-label">Field notes</p>
           <h2>Learning out loud.</h2>
-          <div className="writing-grid">
+          <div className="documentation-grid">
             <article>
               <p className="section-label">Retrieval · Draft</p>
               <h3>RAG is easy. Reliable RAG is not.</h3>
@@ -133,7 +128,7 @@ function Portfolio() {
         <small>© Eric Lanton</small>
         <nav aria-label="Footer navigation">
           <a href={sectionHref('work')}>Work</a>
-          <a href={sectionHref('writing')}>Writing</a>
+          <a href={sectionHref('documentation')}>Documentation</a>
           <a href={sectionHref('home')}>Back to top ↑</a>
         </nav>
       </footer>

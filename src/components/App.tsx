@@ -4,6 +4,7 @@ import Resume from '../pages/Resume'
 import { resumeHref } from '../routing/routes'
 import Header from './Header'
 import Navbar from './Navbar'
+import PortfolioChat from './PortfolioChat'
 import '../styles/App.scss'
 
 function subscribeToHashChange(callback: () => void) {
@@ -31,6 +32,7 @@ function App() {
     <>
       <Navbar showResume={showResume} />
       {showResume ? <Resume /> : <><Header /><Portfolio /></>}
+      <PortfolioChat />
     </>
   )
 }

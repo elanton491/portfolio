@@ -39,26 +39,26 @@
 }
 
 .project-grid,
-.toolkit-grid,
-.writing-grid,
+.projects-grid,
+.documentation-grid,
 .about-section {
   display: grid;
   gap: 14px;
 }
 
 .project-grid,
-.writing-grid,
+.documentation-grid,
 .about-section {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .project-grid,
-.toolkit-grid,
-.writing-grid {
+.projects-grid,
+.documentation-grid {
   margin-top: 22px;
 }
 
-.toolkit-grid {
+.projects-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
@@ -68,6 +68,17 @@
   border: 1px solid var(--border);
   border-radius: 8px;
   background: var(--social-bg);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .portfolio-card {
+    transition: transform 180ms ease-out, box-shadow 180ms ease-out;
+
+    &:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow);
+    }
+  }
 }
 
 .project-feature {
@@ -185,6 +196,9 @@
 
   li {
     padding: 10px 0;
+  }
+
+  li + li {
     border-top: 1px solid var(--border);
   }
 
@@ -193,12 +207,12 @@
   }
 }
 
-.toolkit-tools {
+.project-tools {
   margin-top: 14px;
   font: 0.72rem/1.5 var(--mono);
 }
 
-.writing-grid article {
+.documentation-grid article {
   padding: 12px 0;
   border-top: 1px solid var(--border);
 }
@@ -258,8 +272,8 @@
   .project-grid,
   .project-feature,
   .about-section,
-  .toolkit-grid,
-  .writing-grid {
+  .projects-grid,
+  .documentation-grid {
     grid-template-columns: 1fr;
   }
 }
