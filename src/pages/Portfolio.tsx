@@ -1,3 +1,4 @@
+import SiteHealthTicker from '../components/SiteHealthTicker'
 import { sectionHref, sectionIds } from '../routing/routes'
 import '../styles/Portfolio.scss'
 
@@ -34,19 +35,7 @@ function Portfolio() {
               </div>
             </article>
 
-            <article className="portfolio-card">
-              <div className="project-preview">
-                <p className="preview-label">Request volume · Sample data</p>
-                <div className="preview-bars" aria-hidden="true">
-                  {[24, 38, 30, 49, 65, 47, 71, 89, 77, 100].map((height) => (
-                    <span key={height} style={{ height: height + '%' }} />
-                  ))}
-                </div>
-              </div>
-              <h3>Sentinel</h3>
-              <p>A dashboard concept for tracking request volume and spotting changes in model behavior.</p>
-              <ul className="project-tags"><li>Monitoring</li><li>Telemetry</li></ul>
-            </article>
+            <SiteHealthTicker />
 
             <article className="portfolio-card">
               <div className="project-preview">

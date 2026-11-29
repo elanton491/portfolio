@@ -122,23 +122,6 @@
   }
 }
 
-.preview-bars {
-  display: grid;
-  grid-template-columns: repeat(10, minmax(0, 1fr));
-  align-items: end;
-  gap: 6px;
-  height: 64px;
-
-  span {
-    border-radius: 2px 2px 0 0;
-    background: var(--accent-border);
-  }
-
-  span:nth-last-child(-n + 4) {
-    background: var(--accent);
-  }
-}
-
 .preview-metrics {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

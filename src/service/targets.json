@@ -1,0 +1,13 @@
+{
+  "timeoutMs": 5000,
+  "targets": [
+    {
+      "name": "Portfolio homepage",
+      "url": "https://elanton491.github.io/portfolio/"
+    },
+    {
+      "name": "Portfolio favicon",
+      "url": "https://elanton491.github.io/portfolio/favicon.svg"
+    }
+  ]
+}

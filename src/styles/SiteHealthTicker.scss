@@ -1,0 +1,52 @@
+.site-health__ticker {
+  margin: 12px 0;
+}
+
+.site-health__status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-h);
+  font-weight: 650;
+
+  &::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  &[data-status='Operational'] {
+    color: #81dfbf;
+  }
+
+  &[data-status='Check failed'] {
+    color: #ff9f9f;
+  }
+}
+
+.site-health__results {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0 0;
+  font-size: 0.875rem;
+
+  div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 12px;
+  }
+
+  dd {
+    margin: 0;
+    color: var(--text-h);
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+}
+
+.site-health__updated {
+  font-size: 0.875rem;
+}
