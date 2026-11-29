@@ -41,7 +41,7 @@ export default function Background() {
                 <g key={path} style={{ animationDelay: `${0.2 + (index % 6) * 0.17}s` }}>
                   <path className="circuit-background__trace" d={path} pathLength="1" />
                   <circle className="circuit-background__node" cx={x} cy={y} r="3"
-                    style={{ animationDelay: `${2.7 + (index % 6) * 0.17}s` }} />
+                    style={{ animationDelay: `${3.6 + (index % 6) * 0.17}s` }} />
                 </g>
               ))}
             </g>
@@ -52,7 +52,7 @@ export default function Background() {
               className="circuit-background__trace circuit-background__trace--center"
               d={path}
               pathLength="1"
-              style={{ animationDelay: `${2.35 + index * 0.22}s` }}
+              style={{ animationDelay: `${3.15 + index * 0.22}s` }}
             />
           ))}
         </g>

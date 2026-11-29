@@ -14,7 +14,7 @@
 }
 
 .circuit-background__glow {
-  animation: circuit-pulse 7s ease-in-out 5s infinite;
+  animation: circuit-pulse 9s ease-in-out 6.5s infinite;
 }
 
 .circuit-background__trace {
@@ -27,14 +27,14 @@
   opacity: 0.48;
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
-  animation: circuit-draw 2.5s ease-in-out forwards;
+  animation: circuit-draw 3.4s ease-in-out forwards;
   animation-delay: inherit;
 }
 
 .circuit-background__trace--center {
   stroke: #296cba;
   opacity: 0.32;
-  animation-duration: 2s;
+  animation-duration: 2.6s;
 }
 
 .circuit-background__node {
@@ -53,8 +53,13 @@
 }
 
 @keyframes circuit-pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.68; }
+  0%, 100% {
+    filter: brightness(1) drop-shadow(0 0 0 transparent);
+  }
+
+  50% {
+    filter: brightness(1.5) drop-shadow(0 0 4px rgb(44 151 255 / 55%));
+  }
 }
 
 @media (max-width: 600px) {
