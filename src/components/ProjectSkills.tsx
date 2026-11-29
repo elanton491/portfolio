@@ -14,9 +14,9 @@ const skills = [
 ]
 
 export default function ProjectSkills() {
-  const [selected, setSelected] = useState(skills[0])
+  const [selected, setSelected] = useState<(typeof skills)[number]>()
   const [preview, setPreview] = useState<(typeof skills)[number]>()
-  const active = preview ?? selected
+  const active = preview ?? selected ?? skills[0]
 
   return (
     <section className="project-skills" aria-labelledby="project-skills-title">
