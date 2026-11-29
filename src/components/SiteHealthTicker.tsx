@@ -1,11 +1,14 @@
 import { useEffect, useState } from 'react'
 import { checkSiteHealth } from '../service/checkSiteHealth'
+import SiteHealthChart, { type HealthSample, healthWindowMs } from './SiteHealthChart'
 import '../styles/SiteHealthTicker.scss'
 
 const refreshIntervalMs = 30_000
 
 export default function SiteHealthTicker() {
   const [report, setReport] = useState<Awaited<ReturnType<typeof checkSiteHealth>>>()
+
+  const [samples, setSamples] = useState<HealthSample[]>([])
 
   useEffect(() => {
     const controller = new AbortController()
@@ -19,6 +22,12 @@ export default function SiteHealthTicker() {
       const result = await checkSiteHealth({ targets }, controller.signal)
       if (controller.signal.aborted) return
 
+      const checkedAt = Date.parse(result.checkedAt)
+      const passRate = result.results.filter((check) => check.healthy).length / result.results.length
+      setSamples((previous) => [
+        ...previous.filter((sample) => sample.checkedAt >= checkedAt - healthWindowMs),
+        { checkedAt, passRate },
+      ])
       setReport(result)
       nextCheck = window.setTimeout(refresh, refreshIntervalMs)
     }
@@ -58,6 +67,7 @@ export default function SiteHealthTicker() {
         )}
         Checks every 30 seconds
       </p>
+      <SiteHealthChart samples={samples} intervalMs={refreshIntervalMs} />
     </article>
   )
 }

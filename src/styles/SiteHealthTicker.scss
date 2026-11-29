@@ -50,3 +50,48 @@
 .site-health__updated {
   font-size: 0.875rem;
 }
+
+.site-health__chart {
+  margin: 16px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  font-size: 0.875rem;
+
+  figcaption {
+    margin-bottom: 8px;
+    color: var(--text-h);
+    font-weight: 650;
+  }
+
+  p {
+    margin-top: 8px;
+  }
+}
+
+.site-health__chart-plot {
+  display: grid;
+  grid-template-columns: 3.25em minmax(0, 1fr);
+  align-items: stretch;
+
+  canvas {
+    display: block;
+    width: 100%;
+    height: 100px;
+  }
+}
+
+.site-health__chart-scale,
+.site-health__chart-time {
+  display: flex;
+  justify-content: space-between;
+  font-variant-numeric: tabular-nums;
+}
+
+.site-health__chart-scale {
+  flex-direction: column;
+  line-height: 1;
+}
+
+.site-health__chart-time {
+  margin: 4px 0 0 3.25em;
+}
