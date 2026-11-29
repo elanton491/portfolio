@@ -28,7 +28,6 @@ export default function ProjectSkills() {
             type="button"
             aria-pressed={selected === skill}
             aria-controls="project-skill-detail"
-            data-active={active === skill}
             onPointerEnter={(event) => {
               if (event.pointerType === 'mouse') setPreview(skill)
             }}
