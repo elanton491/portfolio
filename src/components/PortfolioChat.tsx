@@ -11,7 +11,7 @@ const topics = [
   },
   {
     question: 'What’s Eric’s experience?',
-    answer: 'Eric has worked in senior data operations and as a senior data analyst.',
+    answer: 'Eric works in Senior Data Ops.',
     href: resumeHref,
     link: 'View résumé',
   },

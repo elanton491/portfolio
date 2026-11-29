@@ -1,8 +1,6 @@
 import { sectionHref, sectionIds } from '../routing/routes'
 import '../styles/Portfolio.scss'
 
-const experience = ['Senior Data Ops', 'Senior Data Analyst']
-
 const projects = [
   { name: 'Generative AI', description: 'Retrieval, prompting, and evaluation.', tools: 'LLMs · RAG · Embeddings' },
   { name: 'Machine learning', description: 'Experiments, training, and model serving.', tools: 'Python · PyTorch · scikit-learn' },
@@ -75,9 +73,7 @@ function Portfolio() {
           </div>
           <div className="portfolio-card">
             <ul className="experience-list" aria-label="Professional experience">
-              {experience.map((role) => (
-                <li key={role}><strong>{role}</strong></li>
-              ))}
+              <li><strong>Senior Data Ops</strong></li>
             </ul>
           </div>
         </section>
