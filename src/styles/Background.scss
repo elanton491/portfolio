@@ -73,44 +73,78 @@
   }
 }
 
-.space-background__planet,
-.space-background__moon {
+.space-background__atom {
   position: absolute;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  color: #82d9f3;
+}
+
+.space-background__atom--left {
+  width: clamp(145px, 26vw, 380px);
+  left: clamp(-90px, -4vw, -24px);
+  bottom: 8vh;
+  transform: rotate(-16deg);
+}
+
+.space-background__atom--right {
+  width: clamp(130px, 22vw, 320px);
+  right: clamp(-80px, -4vw, -24px);
+  top: 1vh;
+  color: #b8a6ff;
+  transform: rotate(18deg);
+}
+
+.space-background__electron-orbit {
+  position: absolute;
+  box-sizing: border-box;
+  width: 96%;
+  height: 37%;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  opacity: 0.55;
+
+  &:nth-child(2) {
+    transform: rotate(60deg);
+  }
+
+  &:nth-child(3) {
+    transform: rotate(-60deg);
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: 0;
+    width: clamp(5px, 0.7vw, 10px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 12px currentColor;
+    transform: translate(50%, -50%);
+  }
+
+  &:nth-child(2)::after {
+    right: auto;
+    left: 0;
+    transform: translate(-50%, -50%);
+  }
+}
+
+.space-background__nucleus {
+  width: 9%;
   aspect-ratio: 1;
   border-radius: 50%;
-}
-
-.space-background__planet--left {
-  width: clamp(250px, 37vw, 560px);
-  left: calc(-1 * clamp(185px, 25vw, 415px));
-  bottom: -7vh;
-  background: radial-gradient(ellipse at 83% 15%, #3c7898, #183047 36%, #0a1629 69%);
-  box-shadow: inset -2px 2px 5px rgb(136 218 243 / 44%), 0 0 40px rgb(57 140 188 / 14%);
-}
-
-.space-background__planet--right {
-  width: clamp(200px, 29vw, 440px);
-  right: calc(-1 * clamp(145px, 20vw, 325px));
-  top: -8vh;
-  background: radial-gradient(ellipse at 13% 20%, #5c4e89, #29263f 39%, #101526 73%);
-  box-shadow: inset 2px 0 6px rgb(177 151 244 / 45%), 0 0 42px rgb(141 108 222 / 14%);
-}
-
-.space-background__moon {
-  width: clamp(18px, 3.3vw, 49px);
-  left: 9vw;
-  bottom: 19vh;
-  background: radial-gradient(circle at 24% 18%, #5894b4, #14283e 50%, #091324 79%);
+  background: radial-gradient(circle at 34% 27%, #e9f1fb, currentColor 43%, #17273f 85%);
+  box-shadow: 0 0 20px currentColor;
+  opacity: 0.75;
 }
 
 @media (max-width: 600px) {
-  .space-background__planet,
-  .space-background__moon,
+  .space-background__atom,
   .space-background__orbit {
     opacity: 0.55;
-  }
-
-  .space-background__moon {
-    left: 5vw;
   }
 }
