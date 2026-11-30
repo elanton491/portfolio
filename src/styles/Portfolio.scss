@@ -1,7 +1,7 @@
 .portfolio {
   margin-inline: clamp(16px, 4vw, 32px);
   text-align: left;
-  font-size: 0.875rem;
+  font-size: 1rem;
   line-height: 1.55;
 
   h2 {
@@ -17,8 +17,7 @@
     font-weight: 550;
   }
 
-  a:focus-visible,
-  summary:focus-visible {
+  a:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 4px;
   }
@@ -39,7 +38,6 @@
 }
 
 .project-grid,
-.projects-grid,
 .documentation-grid,
 .about-section {
   display: grid;
@@ -53,13 +51,8 @@
 }
 
 .project-grid,
-.projects-grid,
 .documentation-grid {
   margin-top: 22px;
-}
-
-.projects-grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .portfolio-card {
@@ -81,17 +74,8 @@
   }
 }
 
-.project-feature {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: center;
-  gap: 20px;
+.work-feature {
   grid-column: 1 / -1;
-
-  h3 {
-    max-width: 19ch;
-    font-size: clamp(1.3rem, 2.8vw, 2rem);
-  }
 }
 
 .project-preview {
@@ -106,19 +90,6 @@
 
   strong {
     color: var(--text-h);
-  }
-}
-
-.preview-answer {
-  margin-top: 10px;
-  padding: 10px;
-  border-radius: 4px;
-  background: var(--code-bg);
-
-  small {
-    display: block;
-    margin-top: 8px;
-    color: var(--accent);
   }
 }
 
@@ -177,11 +148,11 @@
 .experience-list {
   margin: 0;
 
-  li {
+  > li {
     padding: 10px 0;
   }
 
-  li + li {
+  > li + li {
     border-top: 1px solid var(--border);
   }
 
@@ -205,24 +176,23 @@
   border: 1px solid var(--border);
   border-radius: 8px;
   background: #0e2539;
+}
 
-  details {
-    margin-top: 16px;
-  }
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: 16px;
+}
 
-  details p {
-    margin-top: 10px;
-  }
-
-  summary {
-    width: fit-content;
-    padding: 7px 12px;
-    border-radius: 4px;
-    background: var(--accent);
-    color: var(--bg);
-    font-weight: 600;
-    cursor: pointer;
-  }
+.contact-primary {
+  padding: 7px 12px;
+  border-radius: 4px;
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 600;
+  text-decoration: none;
 }
 
 .portfolio-footer {
@@ -253,9 +223,7 @@
 
 @media (max-width: 680px) {
   .project-grid,
-  .project-feature,
   .about-section,
-  .projects-grid,
   .documentation-grid {
     grid-template-columns: 1fr;
   }

@@ -1,13 +1,26 @@
 import InferenceDashboard from '../components/InferenceDashboard'
 import ProjectSkills from '../components/ProjectSkills'
 import SiteHealthTicker from '../components/SiteHealthTicker'
-import { sectionHref, sectionIds } from '../routing/routes'
+import { experience, profile } from '../content/profile'
+import { resumeHref, sectionHref, sectionIds } from '../routing/routes'
 import '../styles/Portfolio.scss'
 
-const projects = [
-  { name: 'Generative AI', description: 'Retrieval, prompting, and evaluation.', tools: 'LLMs · RAG · Embeddings' },
-  { name: 'Machine learning', description: 'Experiments, training, and model serving.', tools: 'Python · PyTorch · scikit-learn' },
-  { name: 'Production systems', description: 'APIs, deployment, and observability.', tools: 'FastAPI · Docker · PostgreSQL' },
+const work = [
+  {
+    name: 'AI agents and MCP integrations',
+    description: 'I build agents that use LLM tool calling to carry out multi-step workflows. I also build Model Context Protocol (MCP) servers and tools that give AI assistants access to data and services.',
+    tags: ['LLM tool calling', 'MCP'],
+  },
+  {
+    name: 'APIs and full-stack applications',
+    description: 'I develop Python services and REST APIs with FastAPI, and build the interfaces that use them in Angular and React.',
+    tags: ['Python', 'FastAPI', 'TypeScript'],
+  },
+  {
+    name: 'Production data quality',
+    description: 'I investigate anomalies across linked production data systems and build reporting tools that help engineers review complex datasets.',
+    tags: ['Data validation', 'Power BI', 'Excel'],
+  },
 ]
 
 function Portfolio() {
@@ -15,93 +28,72 @@ function Portfolio() {
     <div className="portfolio">
       <main>
         <section className="portfolio-section" id={sectionIds.work}>
-          <p className="section-label">Selected work · Concepts</p>
-          <h2>From possibility to production.</h2>
-          <p>A few examples of what applied AI can look like in practice.</p>
+          <h2>AI tooling and production data systems</h2>
 
           <div className="project-grid">
-            <article className="portfolio-card project-feature">
-              <div>
-                <p className="section-label">Featured concept</p>
-                <h3>Knowledge, without the search.</h3>
-                <p>A search assistant that answers questions from internal documents and surfaces the source.</p>
-                <ul className="project-tags"><li>RAG</li><li>Embeddings</li><li>Search</li></ul>
-              </div>
-              <div className="project-preview">
-                <p className="preview-label">Workspace assistant</p>
-                <strong>What changed in our onboarding process?</strong>
-                <div className="preview-answer">
-                  The example checklist adds an access review before the first team handoff.
-                  <small>Source · Onboarding guide</small>
-                </div>
-              </div>
-            </article>
-
-            <SiteHealthTicker />
-
-            <article className="portfolio-card">
-              <InferenceDashboard />
-              <h3>Inference</h3>
-              <p>A model serving interface for inspecting deployments and comparing performance.</p>
-              <ul className="project-tags"><li>Serving</li><li>APIs</li></ul>
-            </article>
+            {work.map(({ name, description, tags }, index) => (
+              <article className={index === 0 ? 'portfolio-card work-feature' : 'portfolio-card'} key={name}>
+                <h3>{name}</h3>
+                <p>{description}</p>
+                <ul className="project-tags">{tags.map((tag) => <li key={tag}>{tag}</li>)}</ul>
+              </article>
+            ))}
           </div>
         </section>
 
         <section className="portfolio-section about-section" id={sectionIds.about}>
           <div>
             <p className="section-label">About</p>
-            <h2>Curious by nature.<br />Engineer by practice.</h2>
-            <p>I’m Eric, and I’m interested in how software and machine learning can solve practical problems.</p>
-            <p>I enjoy taking an idea from a first prototype to something people can use and maintain.</p>
+            <h2>I build software for engineering workflows</h2>
+            <p>I’m Eric Lanton, a developer and data operations professional based in Denver. At Oxy, I work with engineers to analyze complex data and resolve issues in the systems they rely on.</p>
+            <p>My earlier work at Yes Energy included SQL analysis, Tableau dashboards, and product training.</p>
+            <a href={resumeHref}>View my résumé</a>
           </div>
           <div className="portfolio-card">
             <ul className="experience-list" aria-label="Professional experience">
-              <li><strong>Senior Data Ops</strong></li>
+              {experience.map(({ role, company, dates }) => (
+                <li key={role}>
+                  <strong>{role} · {company}</strong><br />
+                  {dates}
+                </li>
+              ))}
             </ul>
           </div>
         </section>
 
         <section className="portfolio-section" id={sectionIds.projects}>
           <p className="section-label">Projects</p>
-          <h2>The right tools. Thoughtfully applied.</h2>
-          <div className="projects-grid">
-            {projects.map(({ name, description, tools }) => (
-              <article className="portfolio-card" key={name}>
-                <h3>{name}</h3>
-                <p>{description}</p>
-                <p className="project-tools">{tools}</p>
-              </article>
-            ))}
+          <h2>Portfolio demos</h2>
+          <div className="project-grid">
+            <SiteHealthTicker />
+            <article className="portfolio-card">
+              <InferenceDashboard />
+              <h3>Inference dashboard demo</h3>
+              <p>Explore an example interface for inspecting model deployments and comparing performance.</p>
+            </article>
           </div>
           <ProjectSkills />
         </section>
 
         <section className="portfolio-section" id={sectionIds.documentation}>
-          <p className="section-label">Field notes</p>
-          <h2>Learning out loud.</h2>
+          <p className="section-label">Documentation</p>
+          <h2>Technical documentation and training</h2>
           <div className="documentation-grid">
             <article>
-              <p className="section-label">Retrieval · Draft</p>
-              <h3>RAG is easy. Reliable RAG is not.</h3>
-              <p>What to measure when a retrieval demo becomes a feature people rely on.</p>
-            </article>
-            <article>
-              <p className="section-label">Engineering · Draft</p>
-              <h3>The best model isn’t always the biggest.</h3>
-              <p>How latency, cost, and evaluation shape the choice of a model.</p>
+              <h3>Product training at Yes Energy</h3>
+              <p>I built, tested, and documented training modules for Yes Energy’s flagship product using Articulate Rise.</p>
             </article>
           </div>
         </section>
 
         <section className="contact-panel" id={sectionIds.contact}>
-          <p className="section-label">Get in touch</p>
-          <h2>Let’s build something<br />worth building.</h2>
-          <p>Have a project or an idea to share?</p>
-          <details>
-            <summary>Start a conversation</summary>
-            <p>Contact details will be added here.</p>
-          </details>
+          <p className="section-label">Contact</p>
+          <h2>Let’s talk about your next engineering project</h2>
+          <p>I’m interested in AI tooling, backend services, and the data systems they depend on.</p>
+          <div className="contact-links">
+            <a className="contact-primary" href={`mailto:${profile.email}`}>Email me</a>
+            <a href={profile.linkedin}>Connect on LinkedIn</a>
+          </div>
         </section>
       </main>
 
@@ -109,8 +101,8 @@ function Portfolio() {
         <small>© Eric Lanton</small>
         <nav aria-label="Footer navigation">
           <a href={sectionHref('work')}>Work</a>
-          <a href={sectionHref('documentation')}>Documentation</a>
-          <a href={sectionHref('home')}>Back to top ↑</a>
+          <a href={resumeHref}>Résumé</a>
+          <a href={sectionHref('home')}>Back to top</a>
         </nav>
       </footer>
     </div>

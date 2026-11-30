@@ -2,15 +2,15 @@ import { useState } from 'react'
 import '../styles/ProjectSkills.scss'
 
 const skills = [
-  { name: 'Python', mark: 'PY', detail: 'Data preparation, analysis, and model experiments.' },
-  { name: 'PyTorch', mark: 'PT', detail: 'Training and evaluating neural networks.' },
-  { name: 'scikit-learn', mark: 'SK', detail: 'Baseline models, preprocessing, and evaluation.' },
-  { name: 'LLMs', mark: 'LM', detail: 'Prompting and evaluating generated answers.' },
-  { name: 'RAG', mark: 'RG', detail: 'Answering questions with retrieved source material.' },
-  { name: 'Embeddings', mark: 'EM', detail: 'Representing text for semantic search.' },
-  { name: 'FastAPI', mark: 'API', detail: 'Serving models and data through HTTP endpoints.' },
-  { name: 'Docker', mark: 'DK', detail: 'Packaging services with their runtime dependencies.' },
-  { name: 'PostgreSQL', mark: 'SQL', detail: 'Storing and querying structured application data.' },
+  { name: 'Python', mark: 'PY', detail: 'Developing back-end services and analyzing complex datasets.' },
+  { name: 'FastAPI', mark: 'API', detail: 'Building Python services and REST APIs for web applications.' },
+  { name: 'TypeScript', mark: 'TS', detail: 'Developing front ends in Angular and React.' },
+  { name: 'LLM tool calling', mark: 'LLM', detail: 'Orchestrating multi-step workflows with AI agents.' },
+  { name: 'MCP', mark: 'MCP', detail: 'Connecting AI assistants to data and services through MCP servers and tools.' },
+  { name: 'SQL', mark: 'SQL', detail: 'Querying and validating large datasets.' },
+  { name: 'Data validation', mark: 'DQ', detail: 'Investigating anomalies in linked production information systems.' },
+  { name: 'Power BI', mark: 'BI', detail: 'Building dashboards and scorecards for engineering teams.' },
+  { name: 'Tableau', mark: 'TAB', detail: 'Presenting trends and performance metrics through interactive dashboards.' },
 ]
 
 export default function ProjectSkills() {

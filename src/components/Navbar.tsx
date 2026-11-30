@@ -5,7 +5,7 @@ const links = [
   { label: 'Work', href: sectionHref('work') },
   { label: 'About', href: sectionHref('about') },
   { label: 'Documentation', href: sectionHref('documentation') },
-  { label: 'Resumé', href: resumeHref },
+  { label: 'Résumé', href: resumeHref },
 ]
 
 function Navbar({ showResume }: { showResume: boolean }) {

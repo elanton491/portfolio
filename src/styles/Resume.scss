@@ -1,0 +1,34 @@
+.resume-page {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: calc(100dvh - 96px);
+}
+
+.resume-page__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 12px clamp(16px, 4vw, 32px);
+
+  h1 {
+    margin: 0;
+    font-size: 1.125rem;
+    letter-spacing: normal;
+  }
+
+  a {
+    color: var(--accent);
+  }
+}
+
+.resume-page__pdf {
+  flex: 1;
+  display: block;
+  width: 100%;
+  min-height: 70dvh;
+  border: 0;
+}

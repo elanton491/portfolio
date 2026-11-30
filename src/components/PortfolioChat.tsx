@@ -4,20 +4,20 @@ import '../styles/PortfolioChat.scss'
 
 const topics = [
   {
-    question: 'What are Eric’s projects?',
-    answer: 'Eric’s portfolio features concepts for document search, model monitoring, and model serving.',
+    question: 'What does Eric build?',
+    answer: 'At Oxy, Eric builds AI agents, MCP tools, and Python services.',
     href: sectionHref('work'),
     link: 'Explore selected work',
   },
   {
     question: 'What’s Eric’s experience?',
-    answer: 'Eric works in Senior Data Ops.',
+    answer: 'Eric works in Senior Data Operations at Oxy. He previously worked on business intelligence and product training at Yes Energy.',
     href: resumeHref,
     link: 'View résumé',
   },
   {
     question: 'How can I get in touch?',
-    answer: 'Visit the portfolio’s contact section for updates on how to reach Eric.',
+    answer: 'You can email Eric or connect with him on LinkedIn using the links in the contact section.',
     href: sectionHref('contact'),
     link: 'Visit contact section',
   },
