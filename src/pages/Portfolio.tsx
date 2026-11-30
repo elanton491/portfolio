@@ -1,3 +1,4 @@
+import InferenceDashboard from '../components/InferenceDashboard'
 import ProjectSkills from '../components/ProjectSkills'
 import SiteHealthTicker from '../components/SiteHealthTicker'
 import { sectionHref, sectionIds } from '../routing/routes'
@@ -39,14 +40,7 @@ function Portfolio() {
             <SiteHealthTicker />
 
             <article className="portfolio-card">
-              <div className="project-preview">
-                <p className="preview-label">Model status · Sample data</p>
-                <dl className="preview-metrics">
-                  <div><dt>Latency</dt><dd>124 ms</dd></div>
-                  <div><dt>Uptime</dt><dd>99.9%</dd></div>
-                  <div><dt>Version</dt><dd>v2.4</dd></div>
-                </dl>
-              </div>
+              <InferenceDashboard />
               <h3>Inference</h3>
               <p>A model serving interface for inspecting deployments and comparing performance.</p>
               <ul className="project-tags"><li>Serving</li><li>APIs</li></ul>
