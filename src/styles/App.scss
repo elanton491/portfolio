@@ -59,7 +59,36 @@
   line-height: 1.05;
   letter-spacing: -0.055em;
 
-  span {
+  display: inline-grid;
+
+  &__size,
+  &__display {
+    grid-area: 1 / 1;
+  }
+
+  &__size {
+    visibility: hidden;
+  }
+
+  &__display {
+    white-space: pre;
+  }
+
+  &__cursor {
+    display: inline-block;
+    width: 0.55em;
+    height: 0.85em;
+    margin-inline-end: -0.55em;
+    vertical-align: -0.04em;
+    background: var(--accent);
+    animation: name-cursor-blink 850ms step-end infinite;
+
+    @media (prefers-reduced-motion: reduce) {
+      display: none;
+    }
+  }
+
+  &__surname {
     color: #81dfbf;
 
     @supports (background-clip: text) {
@@ -72,6 +101,10 @@
       color: CanvasText;
     }
   }
+}
+
+@keyframes name-cursor-blink {
+  50% { opacity: 0; }
 }
 
 .header-intro {

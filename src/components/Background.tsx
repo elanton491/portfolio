@@ -1,5 +1,7 @@
 import '../styles/Background.scss'
 
+export const hexagonStartMs = 2350
+
 const edgeTraces = [
   { path: 'M0 45 L46 91 H132 L234 193 V255', x: 234, y: 255 },
   { path: 'M0 105 H83 L206 226 V390 L94 502 H0', x: 0, y: 502 },
@@ -38,10 +40,10 @@ export default function Background() {
           {['left', 'right'].map((side) => (
             <g key={side} transform={side === 'right' ? 'translate(1200 0) scale(-1 1)' : undefined}>
               {edgeTraces.map(({ path, x, y }, index) => (
-                <g key={path} style={{ animationDelay: `${0.2 + (index % 6) * 0.17}s` }}>
+                <g key={path} style={{ animationDelay: `${0.15 + (index % 6) * 0.13}s` }}>
                   <path className="circuit-background__trace" d={path} pathLength="1" />
                   <circle className="circuit-background__node" cx={x} cy={y} r="3"
-                    style={{ animationDelay: `${3.6 + (index % 6) * 0.17}s` }} />
+                    style={{ animationDelay: `${2.7 + (index % 6) * 0.13}s` }} />
                 </g>
               ))}
             </g>
@@ -52,7 +54,7 @@ export default function Background() {
               className="circuit-background__trace circuit-background__trace--center"
               d={path}
               pathLength="1"
-              style={{ animationDelay: `${3.15 + index * 0.22}s` }}
+              style={{ animationDelay: `${hexagonStartMs + index * 170}ms` }}
             />
           ))}
         </g>
