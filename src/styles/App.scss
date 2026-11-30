@@ -74,6 +74,24 @@
   }
 }
 
-.header-intro .counter {
-  margin: 18px 0 0;
+.header-intro {
+  position: relative;
+  isolation: isolate;
+
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -12px -16px;
+    pointer-events: none;
+    background: var(--circuit-surface) fixed;
+    mask-image:
+      linear-gradient(to right, transparent, #000 8px, #000 calc(100% - 8px), transparent),
+      linear-gradient(to bottom, transparent, #000 8px, #000 calc(100% - 8px), transparent);
+    mask-composite: intersect;
+  }
+
+  .counter {
+    margin: 18px 0 0;
+  }
 }
