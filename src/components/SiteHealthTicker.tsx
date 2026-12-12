@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { checkSiteHealth } from '../service/checkSiteHealth'
 import SiteHealthChart, { type HealthSample, healthWindowMs } from './SiteHealthChart'
+import TileDetailsModal from './modal/TileDetailsModal'
 import '../styles/SiteHealthTicker.scss'
 
 const refreshIntervalMs = 30_000
@@ -48,7 +49,9 @@ export default function SiteHealthTicker() {
 
   return (
     <article className="portfolio-card site-health">
-      <h3>Site health</h3>
+      <TileDetailsModal title="Site health">
+        <p>The ticker checks the portfolio homepage and favicon every 30 seconds and reports their HTTP status and response time. The chart shows the share of checks that passed during this visit.</p>
+      </TileDetailsModal>
       <div className="project-preview site-health__ticker">
         <p className="site-health__status" data-status={status} role="status">{status}</p>
         {report && (
