@@ -7,29 +7,32 @@ const refreshIntervalMs = 30_000
 
 export default function SiteHealthTicker() {
   const [report, setReport] = useState<Awaited<ReturnType<typeof checkSiteHealth>>>()
+  const [requestFailed, setRequestFailed] = useState(false)
 
   const [samples, setSamples] = useState<HealthSample[]>([])
 
   useEffect(() => {
     const controller = new AbortController()
     let nextCheck: number | undefined
-    const targets = [
-      { name: 'Homepage', url: new URL('./', document.baseURI).href },
-      { name: 'Favicon', url: new URL('favicon.svg', document.baseURI).href },
-    ]
 
     async function refresh() {
-      const result = await checkSiteHealth({ targets }, controller.signal)
-      if (controller.signal.aborted) return
+      try {
+        const result = await loadReport(controller.signal)
+        if (controller.signal.aborted) return
 
-      const checkedAt = Date.parse(result.checkedAt)
-      const passRate = result.results.filter((check) => check.healthy).length / result.results.length
-      setSamples((previous) => [
-        ...previous.filter((sample) => sample.checkedAt >= checkedAt - healthWindowMs),
-        { checkedAt, passRate },
-      ])
-      setReport(result)
-      nextCheck = window.setTimeout(refresh, refreshIntervalMs)
+        const checkedAt = Date.parse(result.checkedAt)
+        const passRate = result.results.filter((check) => check.healthy).length / result.results.length
+        setSamples((previous) => [
+          ...previous.filter((sample) => sample.checkedAt >= checkedAt - healthWindowMs),
+          { checkedAt, passRate },
+        ])
+        setReport(result)
+        setRequestFailed(false)
+      } catch {
+        if (!controller.signal.aborted) setRequestFailed(true)
+      } finally {
+        if (!controller.signal.aborted) nextCheck = window.setTimeout(refresh, refreshIntervalMs)
+      }
     }
 
     void refresh()
@@ -39,7 +42,9 @@ export default function SiteHealthTicker() {
     }
   }, [])
 
-  const status = report ? (report.healthy ? 'Operational' : 'Check failed') : 'Checking…'
+  const status = requestFailed
+    ? 'Health data unavailable'
+    : report ? (report.healthy ? 'Operational' : 'Check failed') : 'Checking…'
 
   return (
     <article className="portfolio-card site-health">
@@ -70,4 +75,19 @@ export default function SiteHealthTicker() {
       <SiteHealthChart samples={samples} intervalMs={refreshIntervalMs} />
     </article>
   )
+}
+
+async function loadReport(signal: AbortSignal): Promise<Awaited<ReturnType<typeof checkSiteHealth>>> {
+  if (import.meta.env.DEV) {
+    const response = await fetch('/api/site-health', { signal })
+    if (!response.ok) throw new Error(`Site health API returned HTTP ${response.status}`)
+    return response.json()
+  }
+
+  // GitHub Pages continues to run browser checks until the API is deployed.
+  const targets = [
+    { name: 'Homepage', url: new URL('./', document.baseURI).href },
+    { name: 'Favicon', url: new URL('favicon.svg', document.baseURI).href },
+  ]
+  return checkSiteHealth({ targets }, signal)
 }
