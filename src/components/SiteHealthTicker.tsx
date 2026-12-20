@@ -1,13 +1,23 @@
 import { useEffect, useState } from 'react'
-import { checkSiteHealth } from '../service/checkSiteHealth'
+import type { checkSiteHealth } from '../service/checkSiteHealth'
 import SiteHealthChart, { type HealthSample, healthWindowMs } from './SiteHealthChart'
 import TileDetailsModal from './modal/TileDetailsModal'
 import '../styles/SiteHealthTicker.scss'
 
+type Report = Awaited<ReturnType<typeof checkSiteHealth>>
+const apiBase = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/$/, '')
+const endpoint = apiBase + '/api/site-health'
+
+async function readHealth<T>(url: string, signal: AbortSignal): Promise<T> {
+  const response = await fetch(url, { signal, cache: 'no-store' })
+  if (!response.ok) throw new Error(`Health API returned HTTP ${response.status}`)
+  return response.json()
+}
+
 const refreshIntervalMs = 30_000
 
 export default function SiteHealthTicker() {
-  const [report, setReport] = useState<Awaited<ReturnType<typeof checkSiteHealth>>>()
+  const [report, setReport] = useState<Report>()
   const [requestFailed, setRequestFailed] = useState(false)
 
   const [samples, setSamples] = useState<HealthSample[]>([])
@@ -18,19 +28,29 @@ export default function SiteHealthTicker() {
 
     async function refresh() {
       try {
-        const result = await loadReport(controller.signal)
+        const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(90_000)])
+        const [result, history] = await Promise.all([
+          readHealth<Report>(endpoint, signal),
+          readHealth<HealthSample[]>(endpoint + '/history?minutes=30', signal).catch(() => null),
+        ])
         if (controller.signal.aborted) return
 
         const checkedAt = Date.parse(result.checkedAt)
         const passRate = result.results.filter((check) => check.healthy).length / result.results.length
         setSamples((previous) => [
-          ...previous.filter((sample) => sample.checkedAt >= checkedAt - healthWindowMs),
+          ...(history ?? previous).filter(
+            (sample) => sample.checkedAt >= checkedAt - healthWindowMs && sample.checkedAt < checkedAt,
+          ),
           { checkedAt, passRate },
         ])
         setReport(result)
         setRequestFailed(false)
       } catch {
-        if (!controller.signal.aborted) setRequestFailed(true)
+        if (!controller.signal.aborted) {
+          setRequestFailed(true)
+          setReport(undefined)
+          setSamples([])
+        }
       } finally {
         if (!controller.signal.aborted) nextCheck = window.setTimeout(refresh, refreshIntervalMs)
       }
@@ -50,7 +70,7 @@ export default function SiteHealthTicker() {
   return (
     <article className="portfolio-card site-health">
       <TileDetailsModal title="Site health">
-        <p>The ticker checks the portfolio homepage and favicon every 30 seconds and reports their HTTP status and response time. The chart shows the share of checks that passed during this visit.</p>
+        <p>The server checks the homepage and favicon every 30 seconds while awake. Each point shows the percentage of those two checks that passed. Monitoring pauses when the server sleeps.</p>
       </TileDetailsModal>
       <div className="project-preview site-health__ticker">
         <p className="site-health__status" data-status={status} role="status">{status}</p>
@@ -73,24 +93,9 @@ export default function SiteHealthTicker() {
         {report && (
           <>Last checked <time dateTime={report.checkedAt}>{new Date(report.checkedAt).toLocaleTimeString()}</time> · </>
         )}
-        Checks every 30 seconds
+        Refreshes every 30 seconds
       </p>
       <SiteHealthChart samples={samples} intervalMs={refreshIntervalMs} />
     </article>
   )
-}
-
-async function loadReport(signal: AbortSignal): Promise<Awaited<ReturnType<typeof checkSiteHealth>>> {
-  if (import.meta.env.DEV) {
-    const response = await fetch('/api/site-health', { signal })
-    if (!response.ok) throw new Error(`Site health API returned HTTP ${response.status}`)
-    return response.json()
-  }
-
-  // GitHub Pages continues to run browser checks until the API is deployed.
-  const targets = [
-    { name: 'Homepage', url: new URL('./', document.baseURI).href },
-    { name: 'Favicon', url: new URL('favicon.svg', document.baseURI).href },
-  ]
-  return checkSiteHealth({ targets }, signal)
 }

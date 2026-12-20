@@ -89,7 +89,7 @@ export default function SiteHealthChart({
           <div className="site-health__chart-time" aria-hidden="true">
             <span>30 min ago</span><span>Latest check</span>
           </div>
-          <p>History starts when you open this page.</p>
+          <p>Gaps indicate missing checks.</p>
         </>
       ) : <p>Waiting for the first check.</p>}
     </figure>
